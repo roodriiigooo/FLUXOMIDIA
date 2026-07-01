@@ -1,0 +1,160 @@
+﻿@page "/admin/vouchers"
+@attribute [Authorize(Roles = "Admin")]
+@using Shared.Contracts
+@inject ApiClient ApiClient
+@inject ILogger<VoucherManagement> Logger
+
+<h3>Gerenciamento de Vouchers</h3>
+
+<div class="card bg-light mb-3">
+    <div class="card-header">Gerar Novo Voucher de Estoque</div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Valor (Créditos)</label>
+                <input type="number" class="form-control" @bind="newVoucherAmount" min="1" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Data de Expiração (Opcional)</label>
+                <input type="date" class="form-control" @bind="newVoucherExpiresAt" />
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button class="btn btn-success w-100" @onclick="GenerateVoucher">Gerar Voucher</button>
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(generateMessage))
+        {
+            <div class="alert alert-info mt-2">@generateMessage</div>
+        }
+    </div>
+</div>
+
+@if (pagedResult is null)
+{
+    <p><em>Carregando vouchers...</em></p>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Código</th>
+                <th>Valor</th>
+                <th>Status</th>
+                <th>Dono (Owner)</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var voucher in pagedResult.Items)
+            {
+                <tr>
+                    <td><code>@voucher.Code</code></td>
+                    <td>@voucher.Amount</td>
+                    <td>@voucher.Status</td>
+                    <td>@voucher.OwnerUserId?.ToString() ?? "ESTOQUE"</td>
+                    <td>
+                        @if (voucher.OwnerUserId == null)
+                        {
+                            <button class="btn btn-sm btn-secondary" @onclick="() => OpenAssignModal(voucher)">Atribuir</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (showAssignModal)
+{
+    <div class="modal fade show" tabindex="-1" style="display: block;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Atribuir Voucher (@selectedVoucher?.Code)</h5>
+                    <button type="button" class="btn-close" @onclick="CloseModal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Username do Usuário</label>
+                        <input class="form-control" @bind="usernameToAssign" placeholder="Digite o username exato" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseModal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" @onclick="HandleAssign">Atribuir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+}
+
+
+@code {
+    private PagedResult<VoucherDto>? pagedResult;
+    private int currentPage = 1;
+    private int pageSize = 15;
+    private string searchTerm = "";
+    private bool? isStockFilter = null;
+
+    private int newVoucherAmount = 100;
+    private DateTime? newVoucherExpiresAt;
+    private string? generateMessage;
+
+    private bool showAssignModal = false;
+    private VoucherDto? selectedVoucher;
+    private string usernameToAssign = "";
+
+    protected override async Task OnInitializedAsync() => await LoadVouchers();
+
+    private async Task LoadVouchers()
+    {
+        pagedResult = null;
+        StateHasChanged();
+        pagedResult = await ApiClient.GetVouchersAsync(currentPage, pageSize, searchTerm, isStockFilter);
+        StateHasChanged();
+    }
+
+    private async Task GenerateVoucher()
+    {
+        generateMessage = "Gerando...";
+        try
+        {
+            var voucher = await ApiClient.GenerateVoucherAsync(newVoucherAmount, newVoucherExpiresAt);
+            generateMessage = $"Voucher criado com sucesso! Código: {voucher.Code}";
+            await LoadVouchers();
+        }
+        catch (Exception ex)
+        {
+            generateMessage = $"Erro ao gerar voucher: {ex.Message}";
+        }
+    }
+
+    private void OpenAssignModal(VoucherDto voucher)
+    {
+        selectedVoucher = voucher;
+        usernameToAssign = "";
+        showAssignModal = true;
+    }
+
+    private void CloseModal() => showAssignModal = false;
+
+    private async Task HandleAssign()
+    {
+        if (selectedVoucher is null || string.IsNullOrWhiteSpace(usernameToAssign)) return;
+        try
+        {
+            await ApiClient.AssignVoucherAsync(selectedVoucher.Code, usernameToAssign);
+            showAssignModal = false;
+            await LoadVouchers();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Falha ao atribuir voucher");
+            // Exibir erro no modal
+        }
+    }
+
+    // ... (Métodos de Paginação: ChangePage, OnPageSizeChanged)
+}

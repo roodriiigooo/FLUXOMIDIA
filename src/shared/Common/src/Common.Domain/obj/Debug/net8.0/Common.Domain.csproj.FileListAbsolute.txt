@@ -1,0 +1,11 @@
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\bin\Debug\net8.0\Common.Domain.deps.json
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\bin\Debug\net8.0\Common.Domain.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\bin\Debug\net8.0\Common.Domain.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\obj\Debug\net8.0\Common.Domain.GeneratedMSBuildEditorConfig.editorconfig
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\obj\Debug\net8.0\Common.Domain.AssemblyInfoInputs.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\obj\Debug\net8.0\Common.Domain.AssemblyInfo.cs
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\obj\Debug\net8.0\Common.Domain.csproj.CoreCompileInputs.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\obj\Debug\net8.0\Common.Domain.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\obj\Debug\net8.0\refint\Common.Domain.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\obj\Debug\net8.0\Common.Domain.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Common\src\Common.Domain\obj\Debug\net8.0\ref\Common.Domain.dll

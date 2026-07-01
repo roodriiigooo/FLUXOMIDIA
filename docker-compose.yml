@@ -1,0 +1,151 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: fluxomidia-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - ./.docker/rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - fluxomidia-network
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: fluxomidia-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=fluxomidia
+      - POSTGRES_PASSWORD=localdevpassword
+      - POSTGRES_DB=fluxomidia_dev
+    volumes:
+      - ./.docker/postgres-data:/var/lib/postgresql/data
+    networks:
+      - fluxomidia-network
+  
+  ingestion-api:
+    container_name: fluxomidia-ingestion-api
+    build:
+      # O contexto é a pasta raiz (.), onde está o docker-compose.yml
+      context: .
+      # O caminho para o Dockerfile, a partir do contexto
+      dockerfile: src/modules/Ingestion/src/Ingestion.Upload.Api/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=DockerDevelopment
+      - ASPNETCORE_URLS=http://+:8080
+    networks:
+      - fluxomidia-network
+    depends_on:
+      - rabbitmq
+
+  transcoding-video-worker:
+    container_name: fluxomidia-transcoding-video-worker
+    build:
+      context: .
+      dockerfile: src/modules/Transcoding/src/Transcoding.Video.Worker/Dockerfile
+    networks:
+      - fluxomidia-network
+    depends_on:
+      - rabbitmq
+
+  transcoding-audio-worker:
+    container_name: fluxomidia-transcoding-audio-worker
+    build:
+      context: .
+      dockerfile: src/modules/Transcoding/src/Transcoding.Audio.Worker/Dockerfile
+    networks:
+      - fluxomidia-network
+    depends_on:
+      - rabbitmq
+      - postgres # Adicionamos dependência do banco também
+
+  analysis-subtitle-worker:
+    container_name: fluxomidia-analysis-subtitle-worker
+    build:
+      context: .
+      dockerfile: src/modules/Analysis/src/Analysis.Subtitle.Worker/Dockerfile
+    networks:
+      - fluxomidia-network
+    depends_on:
+      - rabbitmq
+      - postgres
+
+  processingjob-orchestrator:
+    container_name: fluxomidia-processingjob-orchestrator
+    build:
+      context: .
+      dockerfile: src/modules/Orchestration/ProcessingJob.Orchestrator/Dockerfile
+    networks:
+      - fluxomidia-network
+    depends_on:
+      - rabbitmq
+      - postgres
+
+  youtube-distribution-worker:
+    container_name: fluxomidia-youtube-distribution-worker
+    build:
+      context: .
+      dockerfile: src/channels/src/YouTube.Distribution.Worker/Dockerfile
+    networks:
+      - fluxomidia-network
+    depends_on:
+      - rabbitmq
+
+  spotify-podcast-worker:
+    container_name: fluxomidia-spotify-podcast-worker
+    build:
+      context: .
+      dockerfile: src/channels/src/Spotify.Podcast.Worker/Dockerfile
+    networks:
+      - fluxomidia-network
+    depends_on:
+      - rabbitmq
+      - postgres
+
+  bff-api:
+    container_name: fluxomidia-bff-api
+    build:
+      context: .
+      dockerfile: src/presentation/src/FluxoMidia.Bff.Api/Dockerfile
+    ports:
+      # Expondo em uma porta diferente da Ingestion API para evitar conflitos
+      - "8081:8080" 
+    environment:
+      - ASPNETCORE_ENVIRONMENT=DockerDevelopment
+      - ASPNETCORE_URLS=http://+:8080
+    networks:
+      - fluxomidia-network
+    depends_on:
+      - postgres
+
+  auth-api:
+    container_name: fluxomidia-auth-api
+    build:
+      context: .
+      dockerfile: src/identity/src/AuthService.Api/Dockerfile
+    ports:
+      - "8082:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=DockerDevelopment
+      - ASPNETCORE_URLS=http://+:8080
+    networks:
+      - fluxomidia-network
+
+  webapp:
+    container_name: fluxomidia-webapp
+    build:
+      context: .
+      dockerfile: src/presentation/src/FluxoMidia.WebApp/Dockerfile
+    ports:
+      - "8083:80"
+    networks:
+      - fluxomidia-network
+    depends_on:
+      - bff-api
+
+networks:
+  fluxomidia-network:
+    driver: bridge

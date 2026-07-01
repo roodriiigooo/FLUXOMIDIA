@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-ProcessingJob.Orchestrator-3a7f515a-0cbb-42e3-b1e3-a37abcab39eb</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\shared\Infrastructure\Persistence.Postgres\src\Shared.Infrastructure.Persistence.Postgres\Shared.Infrastructure.Persistence.Postgres.csproj" />
+    <ProjectReference Include="..\..\..\shared\Messages\src\Shared.Messages\Shared.Messages.csproj" />
+    <ProjectReference Include="..\..\..\shared\ProcessingJob\src\ProcessingJob.Application\ProcessingJob.Application.csproj" />
+    <ProjectReference Include="..\..\..\shared\ProcessingJob\src\ProcessingJob.Domain\ProcessingJob.Domain.csproj" />
+  </ItemGroup>
+</Project>

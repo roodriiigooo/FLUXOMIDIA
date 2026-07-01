@@ -1,0 +1,29 @@
+﻿@page "/404"
+@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<p>Página não encontrada. Redirecionando...</p>
+
+@code {
+    [CascadingParameter]
+    private Task<AuthenticationState>? AuthState { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (AuthState is not null)
+        {
+            var authState = await AuthState;
+            var user = authState.User;
+
+            if (user.Identity is not null && user.Identity.IsAuthenticated)
+            {
+                if (user.IsInRole("Admin")) { Navigation.NavigateTo("/admin/jobs"); }
+                else { Navigation.NavigateTo("/my-jobs"); }
+            }
+            else
+            {
+                Navigation.NavigateTo("/login");
+            }
+        }
+    }
+}

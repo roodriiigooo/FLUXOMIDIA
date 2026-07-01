@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "Ingestion.Upload.Api.Controllers.UploadController",
+    "Method": "Notify",
+    "RelativePath": "api/Upload/notify",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Ingestion.Upload.Api.Controllers.UploadController\u002BNotifyUploadRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

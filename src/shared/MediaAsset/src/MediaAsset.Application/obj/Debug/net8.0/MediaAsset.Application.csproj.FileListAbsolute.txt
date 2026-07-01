@@ -1,0 +1,15 @@
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\bin\Debug\net8.0\MediaAsset.Application.deps.json
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\bin\Debug\net8.0\MediaAsset.Application.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\bin\Debug\net8.0\MediaAsset.Application.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\bin\Debug\net8.0\MediaAsset.Domain.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\bin\Debug\net8.0\MediaAsset.Domain.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\obj\Debug\net8.0\MediaAsset.Application.csproj.AssemblyReference.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\obj\Debug\net8.0\MediaAsset.Application.GeneratedMSBuildEditorConfig.editorconfig
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\obj\Debug\net8.0\MediaAsset.Application.AssemblyInfoInputs.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\obj\Debug\net8.0\MediaAsset.Application.AssemblyInfo.cs
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\obj\Debug\net8.0\MediaAsset.Application.csproj.CoreCompileInputs.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\obj\Debug\net8.0\MediaAss.EF06AB93.Up2Date
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\obj\Debug\net8.0\MediaAsset.Application.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\obj\Debug\net8.0\refint\MediaAsset.Application.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\obj\Debug\net8.0\MediaAsset.Application.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Application\obj\Debug\net8.0\ref\MediaAsset.Application.dll

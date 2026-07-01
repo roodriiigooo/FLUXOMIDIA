@@ -1,0 +1,63 @@
+﻿<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">FluxoMidia</a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="flex-column">
+
+        <AuthorizeView>
+            <Authorized>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="upload" style="font-size: 1.1rem; color: lightgreen;">
+                        <span class="bi bi-cloud-arrow-up-fill-nav-menu" aria-hidden="true"></span> Novo Upload
+                    </NavLink>
+                </div>
+            </Authorized>
+        </AuthorizeView>
+
+        <AuthorizeView Roles="User">
+            <Authorized>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="my-jobs">
+                        <span class="bi bi-list-task-nav-menu" aria-hidden="true"></span> Meus Jobs
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="my-assets">
+                        <span class="bi bi-file-earmark-media-nav-menu" aria-hidden="true"></span> Meus Assets
+                    </NavLink>
+                </div>
+            </Authorized>
+        </AuthorizeView>
+
+        <AuthorizeView Roles="Admin">
+            <Authorized>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="admin/jobs">
+                        <span class="bi bi-hdd-stack-fill-nav-menu" aria-hidden="true"></span> Todos os Jobs
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="admin/assets">
+                        <span class="bi bi-collection-fill-nav-menu" aria-hidden="true"></span> Todos os Assets
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="admin/users">
+                        <span class="bi bi-people-fill-nav-menu" aria-hidden="true"></span> Gerenciar Usuários
+                    </NavLink>
+                </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link" href="admin/vouchers">
+                        <span class="bi bi-ticket-perforated-fill-nav-menu" aria-hidden="true"></span> Gerenciar Vouchers
+                    </NavLink>
+                </div>
+            </Authorized>
+        </AuthorizeView>
+        
+    </nav>
+</div>

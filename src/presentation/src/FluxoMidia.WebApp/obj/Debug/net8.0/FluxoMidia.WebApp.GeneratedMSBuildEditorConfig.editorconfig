@@ -1,0 +1,89 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = 
+build_property.EnableTrimAnalyzer = false
+build_property.IncludeAllContentForSelfExtract = 
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = false
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = browser
+build_property.RootNamespace = FluxoMidia.WebApp
+build_property.RootNamespace = FluxoMidia.WebApp
+build_property.ProjectDir = M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\presentation\src\FluxoMidia.WebApp\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = false
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\presentation\src\FluxoMidia.WebApp
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Pages/Admin/AssetViewer.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cQXNzZXRWaWV3ZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Pages/Admin/JobViewer.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cSm9iVmlld2VyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Pages/Admin/UserManagement.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVXNlck1hbmFnZW1lbnQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Pages/Admin/VoucherManagement.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5cVm91Y2hlck1hbmFnZW1lbnQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Pages/Index.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXgucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Pages/Login.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9naW4ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Pages/MyAssets.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTXlBc3NldHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Pages/MyJobs.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTXlKb2JzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Pages/NotFound.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTm90Rm91bmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Pages/Upload.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXBsb2FkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Shared/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Shared/RedirectToLogin.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXFJlZGlyZWN0VG9Mb2dpbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-4rkt8k2zo0
+
+[M:/ESTUDOS/MICRO SERVICES/FluxoMidia/src/presentation/src/FluxoMidia.WebApp/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-7iklzw2g01

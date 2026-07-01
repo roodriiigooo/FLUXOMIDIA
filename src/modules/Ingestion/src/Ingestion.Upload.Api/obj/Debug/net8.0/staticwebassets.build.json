@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "Lwkgy76GYViQHTmu3IAVLqT/ED5Go1BtPED5MqdLtXs=",
+  "Source": "Ingestion.Upload.Api",
+  "BasePath": "_content/Ingestion.Upload.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

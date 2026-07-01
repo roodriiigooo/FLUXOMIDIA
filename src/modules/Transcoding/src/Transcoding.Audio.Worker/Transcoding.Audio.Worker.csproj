@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-Transcoding.Audio.Worker-fbc05953-1454-4889-a402-4cba80c7d3a5</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\shared\Infrastructure\Persistence.Postgres\src\Shared.Infrastructure.Persistence.Postgres\Shared.Infrastructure.Persistence.Postgres.csproj" />
+    <ProjectReference Include="..\..\..\..\shared\Messages\src\Shared.Messages\Shared.Messages.csproj" />
+    <ProjectReference Include="..\..\..\..\shared\ProcessingJob\src\ProcessingJob.Application\ProcessingJob.Application.csproj" />
+    <ProjectReference Include="..\..\..\..\shared\ProcessingJob\src\ProcessingJob.Domain\ProcessingJob.Domain.csproj" />
+  </ItemGroup>
+</Project>

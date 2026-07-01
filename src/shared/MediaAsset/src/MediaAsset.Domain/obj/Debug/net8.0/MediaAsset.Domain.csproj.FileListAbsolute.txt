@@ -1,0 +1,11 @@
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\bin\Debug\net8.0\MediaAsset.Domain.deps.json
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\bin\Debug\net8.0\MediaAsset.Domain.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\bin\Debug\net8.0\MediaAsset.Domain.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\obj\Debug\net8.0\MediaAsset.Domain.GeneratedMSBuildEditorConfig.editorconfig
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\obj\Debug\net8.0\MediaAsset.Domain.AssemblyInfoInputs.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\obj\Debug\net8.0\MediaAsset.Domain.AssemblyInfo.cs
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\obj\Debug\net8.0\MediaAsset.Domain.csproj.CoreCompileInputs.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\obj\Debug\net8.0\MediaAsset.Domain.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\obj\Debug\net8.0\refint\MediaAsset.Domain.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\obj\Debug\net8.0\MediaAsset.Domain.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\MediaAsset\src\MediaAsset.Domain\obj\Debug\net8.0\ref\MediaAsset.Domain.dll

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.20" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\identity\src\AuthService.Infrastructure\AuthService.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\..\shared\Infrastructure\Persistence.Postgres\src\Shared.Infrastructure.Persistence.Postgres\Shared.Infrastructure.Persistence.Postgres.csproj" />
+    <ProjectReference Include="..\..\..\..\shared\MediaAsset\src\MediaAsset.Application\MediaAsset.Application.csproj" />
+    <ProjectReference Include="..\..\..\..\shared\MediaAsset\src\MediaAsset.Domain\MediaAsset.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\shared\Messages\src\Shared.Messages\Shared.Messages.csproj" />
+  </ItemGroup>
+
+
+
+</Project>

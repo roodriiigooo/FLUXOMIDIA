@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.20" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.11" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\identity\src\AuthService.Domain\AuthService.Domain.csproj" />
+    <ProjectReference Include="..\..\..\shared\Contracts\src\Shared.Contracts\Shared.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\shared\Infrastructure\Persistence.Postgres\src\Shared.Infrastructure.Persistence.Postgres\Shared.Infrastructure.Persistence.Postgres.csproj" />
+    <ProjectReference Include="..\..\..\shared\ProcessingJob\src\ProcessingJob.Application\ProcessingJob.Application.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,11 @@
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\bin\Debug\net8.0\Shared.Contracts.deps.json
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\bin\Debug\net8.0\Shared.Contracts.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\bin\Debug\net8.0\Shared.Contracts.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\obj\Debug\net8.0\Shared.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\obj\Debug\net8.0\Shared.Contracts.AssemblyInfoInputs.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\obj\Debug\net8.0\Shared.Contracts.AssemblyInfo.cs
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\obj\Debug\net8.0\Shared.Contracts.csproj.CoreCompileInputs.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\obj\Debug\net8.0\Shared.Contracts.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\obj\Debug\net8.0\refint\Shared.Contracts.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\obj\Debug\net8.0\Shared.Contracts.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Contracts\src\Shared.Contracts\obj\Debug\net8.0\ref\Shared.Contracts.dll

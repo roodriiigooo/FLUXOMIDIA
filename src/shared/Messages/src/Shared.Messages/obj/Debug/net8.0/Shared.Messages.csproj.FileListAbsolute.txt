@@ -1,0 +1,15 @@
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\bin\Debug\net8.0\Shared.Messages.deps.json
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\bin\Debug\net8.0\Shared.Messages.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\bin\Debug\net8.0\Shared.Messages.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\bin\Debug\net8.0\ProcessingJob.Domain.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\bin\Debug\net8.0\ProcessingJob.Domain.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\obj\Debug\net8.0\Shared.Messages.csproj.AssemblyReference.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\obj\Debug\net8.0\Shared.Messages.GeneratedMSBuildEditorConfig.editorconfig
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\obj\Debug\net8.0\Shared.Messages.AssemblyInfoInputs.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\obj\Debug\net8.0\Shared.Messages.AssemblyInfo.cs
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\obj\Debug\net8.0\Shared.Messages.csproj.CoreCompileInputs.cache
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\obj\Debug\net8.0\Shared.M.35764C46.Up2Date
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\obj\Debug\net8.0\Shared.Messages.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\obj\Debug\net8.0\refint\Shared.Messages.dll
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\obj\Debug\net8.0\Shared.Messages.pdb
+M:\ESTUDOS\MICRO SERVICES\FluxoMidia\src\shared\Messages\src\Shared.Messages\obj\Debug\net8.0\ref\Shared.Messages.dll

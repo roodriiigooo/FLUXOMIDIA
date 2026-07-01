@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "c5SVFK/S/EBzD8JL6fe+/eaeo+lA0LyO9nrrrc+SDR4=",
+  "Source": "FluxoMidia.Bff.Api",
+  "BasePath": "_content/FluxoMidia.Bff.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

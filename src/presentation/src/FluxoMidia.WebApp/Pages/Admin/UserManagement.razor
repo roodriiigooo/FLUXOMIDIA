@@ -1,0 +1,239 @@
+﻿@page "/admin/users"
+@attribute [Authorize(Roles = "Admin")]
+@using global::Shared.Contracts
+@inject ApiClient ApiClient
+@inject ILogger<UserManagement> Logger
+
+<h3>Gerenciamento de Usuários</h3>
+
+<div class="row mb-3 align-items-end">
+    <div class="col-md-5">
+        <label class="form-label">Buscar por Username</label>
+        <div class="input-group">
+            <input type="search" class="form-control" placeholder="Digite para buscar..." @bind="searchTerm" @onkeyup="HandleKeyUp" />
+        </div>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Filtrar por Papel (Role)</label>
+
+        <select class="form-select" value="@roleFilter" @onchange="OnRoleFilterChanged">
+            <option value="">Todos</option>
+            <option value="Admin">Admin</option>
+            <option value="User">User</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary w-100" @onclick="Search">
+            <span class="bi bi-search"></span> Buscar
+        </button>
+    </div>
+</div>
+<div class="row mb-3">
+    <div class="col text-end">
+        <button class="btn btn-success" @onclick="() => OpenCreateModal()">
+            <span class="bi bi-plus-circle-fill"></span> Criar Novo Usuário
+        </button>
+    </div>
+</div>
+
+@if (pagedResult is null)
+{
+    <p><em>Carregando usuários...</em></p>
+}
+else if (!pagedResult.Items.Any())
+{
+    <div class="alert alert-info">Nenhum usuário encontrado com os filtros aplicados.</div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Username</th>
+                <th>Papel (Role)</th>
+                <th>Criado Em</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in pagedResult.Items)
+            {
+                <tr>
+                    <td>@user.Username</td>
+                    <td>@user.Role</td>
+                    <td>@user.CreatedAt.ToString("g")</td>
+                    <td><button class="btn btn-sm btn-secondary" @onclick="() => OpenEditModal(user)">Editar</button></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="row mt-3">
+        <div class="col-md-3">
+            <select class="form-select form-select-sm" style="width: 120px;" @onchange="OnPageSizeChanged" value="@pageSize">
+                <option value="15">15 / pág</option>
+                <option value="50">50 / pág</option>
+                <option value="100">100 / pág</option>
+            </select>
+        </div>
+        <div class="col-md-6 d-flex justify-content-center">
+            <nav aria-label="Page navigation">
+                <ul class="pagination mb-0">
+                    <li class="page-item @(pagedResult.HasPreviousPage ? "" : "disabled")">
+                        <button class="page-link" @onclick="() => ChangePage(pagedResult.PageNumber - 1)">Anterior</button>
+                    </li>
+                    <li class="page-item disabled"><span class="page-link">Página @pagedResult.PageNumber de @pagedResult.TotalPages</span></li>
+                    <li class="page-item @(pagedResult.HasNextPage ? "" : "disabled")">
+                        <button class="page-link" @onclick="() => ChangePage(pagedResult.PageNumber + 1)">Próxima</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="col-md-3 text-end">
+            <small class="text-muted">Mostrando @pagedResult.Items.Count de @pagedResult.TotalCount registros</small>
+        </div>
+    </div>
+}
+
+@if (showModal)
+{
+    <div class="modal fade show" tabindex="-1" style="display: block;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">@modalTitle</h5><button type="button" class="btn-close" @onclick="CloseModal"></button></div>
+                <div class="modal-body">
+                    @if (isCreateMode)
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input class="form-control" @bind="currentUser.Username" />
+                        </div>
+                    }
+                    <div class="mb-3">
+                        <label class="form-label">Nova Senha (@(isCreateMode ? "obrigatória" : "opcional"))</label>
+                        <input type="password" class="form-control" @bind="newPassword" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Papel (Role)</label>
+                        <select class="form-select" @bind="currentUser.Role">
+                            <option value="User">User</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseModal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" @onclick="HandleSave">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+}
+
+@code {
+    private PagedResult<UserDto>? pagedResult;
+    private string searchTerm = "";
+    private string roleFilter = "";
+    private int currentPage = 1;
+    private int pageSize = 15;
+
+    private bool showModal = false;
+    private string modalTitle = "";
+    private bool isCreateMode = false;
+    private UserDto currentUser = new();
+    private string newPassword = "";
+
+    protected override async Task OnInitializedAsync() => await LoadUsers();
+
+    private async Task LoadUsers()
+    {
+        pagedResult = null;
+        if (IsJSRuntimeAvailable()) StateHasChanged();
+        pagedResult = await ApiClient.GetUsersAsync(searchTerm, roleFilter, currentPage, pageSize);
+        if (IsJSRuntimeAvailable()) StateHasChanged();
+    }
+
+    private async Task Search()
+    {
+        currentPage = 1;
+        await LoadUsers();
+    }
+
+    private async Task HandleKeyUp(KeyboardEventArgs e) { if (e.Key == "Enter") await Search(); }
+
+    private async Task ChangePage(int newPageNumber)
+    {
+        if (pagedResult is null || newPageNumber < 1 || newPageNumber > pagedResult.TotalPages) return;
+        currentPage = newPageNumber;
+        await LoadUsers();
+    }
+
+    private async Task OnPageSizeChanged(ChangeEventArgs e)
+    {
+        pageSize = Convert.ToInt32(e.Value);
+        currentPage = 1;
+        await LoadUsers();
+    }
+
+    // NOVO MÉTODO: Lida com a mudança do dropdown de Role
+    private async Task OnRoleFilterChanged(ChangeEventArgs e)
+    {
+        roleFilter = e.Value?.ToString() ?? "";
+        await Search(); // Aciona a busca
+    }
+
+    private void OpenCreateModal()
+    {
+        currentUser = new UserDto { Role = "User" };
+        newPassword = "";
+        modalTitle = "Criar Novo Usuário";
+        isCreateMode = true;
+        showModal = true;
+    }
+
+    private void OpenEditModal(UserDto user)
+    {
+        currentUser = new UserDto { Id = user.Id, Username = user.Username, Role = user.Role, CreatedAt = user.CreatedAt };
+        newPassword = "";
+        modalTitle = $"Editar Usuário: {user.Username}";
+        isCreateMode = false;
+        showModal = true;
+    }
+
+    private void CloseModal() => showModal = false;
+
+    private async Task HandleSave()
+    {
+        try
+        {
+            if (isCreateMode)
+            {
+                if (string.IsNullOrWhiteSpace(currentUser.Username) || string.IsNullOrWhiteSpace(newPassword))
+                {
+                    Logger.LogWarning("Validação de formulário falhou na criação.");
+                    return;
+                }
+                await ApiClient.CreateUserAsync(currentUser.Username, newPassword, currentUser.Role);
+            }
+            else
+            {
+                if (!string.IsNullOrWhiteSpace(newPassword))
+                {
+                    await ApiClient.UpdateUserPasswordAsync(currentUser.Id, newPassword);
+                }
+                await ApiClient.UpdateUserRoleAsync(currentUser.Id, currentUser.Role);
+            }
+            showModal = false;
+            searchTerm = "";
+            roleFilter = "";
+            await LoadUsers();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Falha ao salvar usuário.");
+        }
+    }
+
+    private bool IsJSRuntimeAvailable() => OperatingSystem.IsBrowser();
+}

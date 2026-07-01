@@ -1,0 +1,47 @@
+[
+  {
+    "Name": "DEBUG COMPLETO",
+    "Projects": [
+      {
+        "Path": "src\\modules\\Ingestion\\src\\Ingestion.Upload.Api\\Ingestion.Upload.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\modules\\Transcoding\\src\\Transcoding.Video.Worker\\Transcoding.Video.Worker.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\modules\\Orchestration\\ProcessingJob.Orchestrator\\ProcessingJob.Orchestrator.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\presentation\\src\\FluxoMidia.Bff.Api\\FluxoMidia.Bff.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\identity\\src\\AuthService.Api\\AuthService.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\modules\\Transcoding\\src\\Transcoding.Audio.Worker\\Transcoding.Audio.Worker.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\modules\\Analysis\\src\\Analysis.Subtitle.Worker\\Analysis.Subtitle.Worker.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\channels\\src\\YouTube.Distribution.Worker\\YouTube.Distribution.Worker.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\channels\\src\\Spotify.Podcast.Worker\\Spotify.Podcast.Worker.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "src\\presentation\\src\\FluxoMidia.WebApp\\FluxoMidia.WebApp.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

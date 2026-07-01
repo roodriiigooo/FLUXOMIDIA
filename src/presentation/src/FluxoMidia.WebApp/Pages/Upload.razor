@@ -1,0 +1,115 @@
+﻿@page "/upload"
+@attribute [Authorize]
+@using Common.Domain.Enums
+@using System.Linq
+@inject ApiClient ApiClient
+@inject NavigationManager Navigation
+
+<h3>Novo Upload</h3>
+
+<div class="card">
+    <div class="card-body">
+        <div class="mb-3">
+            <label for="fileInput" class="form-label">Arquivo de Mídia</label>
+            <InputFile id="fileInput" class="form-control" OnChange="HandleFileSelected" />
+        </div>
+
+        @if (file is not null)
+        {
+            <div class="mb-3">
+                <h5>Selecione os Canais de Distribuição (Opcional)</h5>
+                @foreach (var channel in channelSelections)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" @bind="channel.IsSelected" id="@($"check-{channel.Channel}")" />
+                        <label class="form-check-label" for="@($"check-{channel.Channel}")">
+                            @channel.Channel
+                        </label>
+                    </div>
+                }
+            </div>
+
+            <button class="btn btn-primary" @onclick="HandleUpload" disabled="@isUploading">
+                @if (isUploading)
+                {
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                }
+                Enviar e Processar
+            </button>
+        }
+
+        @if (!string.IsNullOrEmpty(statusMessage))
+        {
+            <div class="alert @statusClass mt-3">@statusMessage</div>
+        }
+    </div>
+</div>
+
+@code {
+    private IBrowserFile? file;
+    private bool isUploading = false;
+    private string? statusMessage;
+    private string statusClass = "alert-info";
+    private List<ChannelSelection> channelSelections = new();
+
+    protected override void OnInitialized()
+    {
+        foreach (Channel channel in Enum.GetValues(typeof(Channel)))
+        {
+            channelSelections.Add(new ChannelSelection { Channel = channel, IsSelected = false });
+        }
+    }
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        file = e.File;
+        statusMessage = null;
+    }
+
+    private async Task HandleUpload()
+    {
+        if (file is null) return;
+        isUploading = true;
+        statusMessage = "Enviando arquivo... (Simulação)";
+        statusClass = "alert-info";
+        StateHasChanged();
+
+        // Em um app real, aqui entraria a lógica de upload para o MinIO,
+        // possivelmente usando uma URL pré-assinada.
+        await Task.Delay(2000); // Simula upload para o storage
+
+        var selectedChannels = channelSelections
+            .Where(c => c.IsSelected)
+            .Select(c => c.Channel.ToString())
+            .ToList();
+
+        try
+        {
+            statusMessage = "Arquivo enviado! Notificando o sistema para iniciar o processamento...";
+            StateHasChanged();
+
+            await ApiClient.NotifyUploadAsync(file.Name, $"/uploads/{file.Name}", selectedChannels);
+
+            statusMessage = "Processamento iniciado com sucesso! Você será redirecionado para o seu dashboard de jobs em 3 segundos...";
+            statusClass = "alert-success";
+            isUploading = false;
+            StateHasChanged();
+
+            await Task.Delay(3000);
+            Navigation.NavigateTo("/my-jobs");
+        }
+        catch (Exception ex)
+        {
+            statusMessage = $"Ocorreu um erro: {ex.Message}";
+            statusClass = "alert-danger";
+            isUploading = false;
+            StateHasChanged();
+        }
+    }
+
+    public class ChannelSelection
+    {
+        public Channel Channel { get; set; }
+        public bool IsSelected { get; set; }
+    }
+}

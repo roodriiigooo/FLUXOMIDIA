@@ -1,0 +1,33 @@
+﻿@page "/"
+@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+@* O usuário nunca verá este texto, pois o redirecionamento é quase instantâneo *@
+<p>Carregando e redirecionando...</p>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        // Pede ao Blazor o estado de autenticação atual.
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        if (user.Identity is not null && user.Identity.IsAuthenticated)
+        {
+            // Se o usuário está logado, o redirecionamos para o dashboard correto com base no seu papel.
+            if (user.IsInRole("Admin"))
+            {
+                Navigation.NavigateTo("/admin/jobs");
+            }
+            else // Assume que se não é Admin, é User
+            {
+                Navigation.NavigateTo("/my-jobs");
+            }
+        }
+        else
+        {
+            // Se o usuário NÃO está logado, o enviamos para a página de login.
+            Navigation.NavigateTo("/login");
+        }
+    }
+}

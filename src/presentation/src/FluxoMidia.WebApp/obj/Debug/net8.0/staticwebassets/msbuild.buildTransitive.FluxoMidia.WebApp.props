@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\FluxoMidia.WebApp.props" />
+</Project>
