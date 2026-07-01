@@ -8,6 +8,9 @@
 
 O **FluxoMidia** é uma plataforma distribuída e escalável projetada para orquestrar o processamento, a transcrição e a distribuição de arquivos de mídia (vídeo e áudio). O sistema permite o upload de arquivos brutos, processamento assíncrono em background (transcoding, extração de áudio, geração de legendas) e publicação automática em canais externos, tudo suportado por um sistema interno de monetização baseado em créditos e vouchers.
 
+> [!IMPORTANT]
+> `> **Por motivos (não tão) óbvios eu subi para o github apenas o core da aplicação, omitindo integrações com API externas, regras de negócio específicas, processamento e armazenamento de dados e demais regras de negócio. O propósito é demonstrar a capacidade de desenvolvimento de uma tecnologia escalavel de alto desempenho com arquitetura moderna.**`
+
 ---
 
 ## 🎯 Principais Funcionalidades
